@@ -49,8 +49,16 @@ Describes GitHub repository resource, it has:
    - `projects` - enable repository project board
    - `downloads` - ???
 
+Repository metadata must specify repository `name`, and may have `owner`, in case if `owner` is not a current user (current user = token owner). When updating existing repository, metadata must contain `id` of the repository. The full metadata could be fetched with `get` command.
+
 Example:
 ```yaml
+version: v2.0-alpha
+kind: Repository
+metadata:
+    name: gitstrap
+    owner: g4s8
+    id: 12345
 spec:
     description: CLI for managing GitHub repositories
     defaultBranch: master
@@ -71,12 +79,65 @@ spec:
         - downloads
 ```
 
-Repository metadata must specify repository `name`, and may have `owner`, in case if `owner` is not a current user (current user = token owner). When updating existing repository, metadata must contain `id` of the repository. The full metadata could be fetched with `get` command.
+## Organization
+
+Describes GitHub organization, it has:
+ - `name` (string) - the shorthand name of the company.
+ - `description` (string) - organization description
+ - `company` (string) - organization company affiliation
+ - `blog` (string) - URI for organization blog
+ - `location` (string) - geo location of organization
+ - `email` (string) - public email address
+ - `twitter` (string) - twitter account username
+ - `verified` (bool, readonly) - true if organization was verified by GitHub
 
 Example:
 ```yaml
+version: v2.0-alpha
+kind: Organization
 metadata:
-    name: gitstrap
+    name: artipie
+    id: 12345
+spec:
+    name: Artipie
+    description: Binary Artifact Management Toolkit
+    blog: https://www.artipie.com
+    email: team@artipie.com
+    verified: true
+```
+
+## WebHook
+
+Describes repository or organization web-hook. It has:
+ - `url` (string, required) - webhook URL
+ - `contentType` (string, required) - one of:
+   - `json` - send JSON payloads
+   - `form` - send HTTP form payloads
+ - `events` (list of strings, required) - list of [GitHub events](https://docs.github.com/en/developers/webhooks-and-events/webhook-events-and-payloads) to trigger web-hook
+ - `insecureSsl` (bool, default: false) - if true, disable SSL certificate verification
+ - `secret` (string, writeonly) - specify secret payload when creating or updating the hook
+ - `active` (bool, default: true) - if false, the hook will be disabled but now removed
+ - `selector` (mapping, required) - specifies hook selector. It must have only one of two keys, either:
+   - `repository` - the name of repository for this hook
+   - `organization` - the name of organization for this hook
+
+Metadata:
+ - `owner` (string, optional) - may specify the owner of the repository if hook's selector is repository and repository owner is not a current user
+ - `id` (number, required on update) - it must be specified to update existing web-hook, if not specified a new hook will be created. It could be fetched with `get` command.
+
+Example:
+```yaml
+version: v2.0-alpha
+kind: WebHook
+metadata:
     owner: g4s8
-    id: 164098671
+    id: 12345
+spec:
+    url: http://example.com/hook
+    contentType: json
+    events:
+        - pull_request
+    active: true
+    selector:
+        repository: gitstrap
 ```
