@@ -11,7 +11,7 @@ Each specification document is a yaml mapping, it consists of these keys:
  - `metadata` - specification metadata
  - `spec` - resource specification
 
-Version should be `v2.0-alpha`. Kind is a string which describes the specification kind, it must be one of:
+Version should be `v2`. Kind is a string which describes the specification kind, it must be one of:
  - [Repository](#Repository)
  - [Organization](#Organization)
  - [WebHook](#WebHook)
