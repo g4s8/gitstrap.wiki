@@ -141,3 +141,40 @@ spec:
     selector:
         repository: gitstrap
 ```
+
+## Readme
+
+Readme could be described by specification with these fields:
+ - `selector` (mapping, required)
+   - `repository` (string, required) - the name of repository where this readme will be created
+ - `title` (string, optional) - The main title in the readme
+ - `abstract` (string, optional) - Short abstract about the repository
+ - `topics` (array, optional)
+   - `heading` (string, required) - Subs-title for topic
+   - `body` (string, required) -  Topic content
+
+Metadata:
+ - `owner` (string, optional) - could be specified to create readme in organization or another user repo
+
+Exampple:
+```yaml
+version: v2
+kind: Readme
+metadata:
+    owner: artipie
+spec:
+    selector:
+      repository: conan-adapter
+    title: Conan Artipie adapter
+    abstract: >
+      Conan is a C/C++ repository, this adapter is an SDK for working
+      with Conan data and metadata and a HTTP endpoint for the Conan
+      repository.
+    topics:
+      - heading: How does Conan work
+        body: TODO
+      - heading: How to use Artipie Conan SDK
+        body: TODO
+      - heading: How to configure and start Artipie Conan endpoint
+        body: TODO
+```
