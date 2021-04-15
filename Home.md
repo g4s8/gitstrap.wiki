@@ -58,3 +58,36 @@ Global options:
 
 Use `gitstrap --help` or `gitstrap <command> --help` for more details.
 
+### Basic examples
+
+Assuming you have installed and configured `gitstrap`, now you can try to create some resources.
+
+Let's start with simple repository: create a new `yaml` file in current directory: `example-repo.yaml` with content (see the meaning of config fields at [spec reference](https://github.com/g4s8/gitstrap/wiki/Specifications)):
+```yaml
+version: v2.0-alpha
+kind: Repository
+metadata:
+    name: example
+spec:
+    description: Example repo created with gitstrap
+    license: mit
+    visibility: public
+    features:
+        - issues
+        - wiki
+```
+Create a repository with `gitstrap apply -f example-repo.yaml`. On success, it should print that repository was created.
+
+But it's empty for now, so let's add a README file: create a new specification file `example-readme.yaml`:
+```yaml
+version: v2
+kind: Readme
+spec:
+    selector:
+      repository: example
+    title: Example repository
+    abstract: >
+      This is example repository created with gitstrap
+```
+And add it to repo using `gitstrap create -f example-readme.yaml` (`gitstrap` doesn't support README updating, so only `create` command could be used).
+Now you can check this repository at `/example` location under your account: `https://github.com/<username>/example`.
