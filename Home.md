@@ -91,3 +91,17 @@ spec:
 ```
 And add it to repo using `gitstrap create -f example-readme.yaml` (`gitstrap` doesn't support README updating, so only `create` command could be used).
 Now you can check this repository at `/example` location under your account: `https://github.com/<username>/example`.
+
+Let's add a webhook to the repo to call our URL on each `git push` in repository, create a new file `example-hook.yaml` with content:
+```yaml
+version: v2
+kind: WebHook
+spec:
+    url: https://my-domain.com/hook
+    contentType: form
+    events:
+        - push
+    selector:
+        repository: example
+```
+And apply it with `gitstrap apply -f example-hook.yaml`.
