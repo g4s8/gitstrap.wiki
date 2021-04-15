@@ -45,3 +45,16 @@ A new token can be created here: https://github.com/settings/tokens/new
 
 When a token is generated, it should be placed at `~/.config/gitstrap/github_token.txt` location.
 
+### CLI overview
+
+The `gitstrap` CLI consists of these primary commands:
+ - `get` - get GitHub resource, convert it into `yaml` format and print (possible sub-commands: `repo`, `org`, `hooks`, `teams`, `protection`)
+ - `create` - create a new resource from spec `yaml` file, and fail if it already exists
+ - `apply` - apply resource specification to existing resource or create it if doesn't exist
+ - `delete` - delete resource by `yaml` spec
+
+Global options:
+ - `--token` - overrides GitHub token from `~/.config/gitstrap/github_token.txt`
+
+Use `gitstrap --help` or `gitstrap <command> --help` for more details.
+
